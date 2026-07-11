@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OUSEVOID | Official</title>
+    <style>
+        /* Base Setup - Luxury Clean Light Aesthetic */
+        body { 
+            margin: 0; 
+            background-color: #ffffff; 
+            color: #111111; 
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; 
+            text-align: center;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Navigation Bar & Header */
+        .header { 
+            position: relative; 
+            padding: 35px 20px; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center;
+            border-bottom: 1px solid #f5f5f7;
+        }
+        .logo { width: 150px; height: auto; transition: transform 0.3s ease; }
+        .logo:hover { transform: scale(1.02); }
+
+        /* Premium Interactive Hamburger Menu (3 Balok) */
+        .menu-btn {
+            position: absolute;
+            left: 25px;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            padding: 10px;
+            z-index: 1002;
+        }
+        .menu-btn span {
+            width: 22px;
+            height: 2px;
+            background-color: #111111;
+            transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        /* Sidebar Drawer Effect */
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: -320px;
+            width: 320px;
+            height: 100%;
+            background-color: #ffffff;
+            border-right: 1px solid #e5e5e7;
+            z-index: 1001;
+            transition: left 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+            padding: 100px 40px 40px 40px;
+            box-sizing: border-box;
+            text-align: left;
+        }
+        .sidebar.active { left: 0; }
+
+        /* Dimmed Background Overlay when Menu Open */
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(8px);
+            z-index: 1000;
+            display: none;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+        .overlay.active { display: block; opacity: 1; }
+
+        /* Sidebar Navigation Items */
+        .sidebar-menu { display: flex; flex-direction: column; gap: 24px; }
+        .sidebar-menu a {
+            text-decoration: none;
+            color: #111111;
+            font-size: 1.15rem;
+            font-weight: 400;
+            letter-spacing: 0.5px;
+            transition: color 0.2s ease, padding-left 0.2s ease;
+        }
+        .sidebar-menu a:hover { color: #86868b; padding-left: 5px; }
+        
+        /* Luxury Account Button in Sidebar */
+        .sidebar-menu .account-btn {
+            margin-top: 30px;
+            padding: 14px 20px;
+            background-color: #111111;
+            color: #ffffff;
+            border-radius: 30px;
+            text-align: center;
+            font-size: 0.95rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            transition: background-color 0.2s ease;
+        }
+        .sidebar-menu .account-btn:hover { background-color: #222222; color: #ffffff; }
+
+        /* Hamburger Morph to 'X' When Active */
+        .sidebar.active ~ .menu-btn span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+        .sidebar.active ~ .menu-btn span:nth-child(2) { opacity: 0; }
+        .sidebar.active ~ .menu-btn span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+        /* Hero Showcase Section */
+        .hero { padding: 60px 20px 80px 20px; max-width: 800px; margin: 0 auto; }
+        .product-name { 
+            font-size: 2.4rem; 
+            font-weight: 700; 
+            letter-spacing: -0.5px;
+            margin: 0 0 10px 0; 
+            color: #111111;
+        }
+        .product-tagline {
+            font-size: 1.1rem;
+            color: #86868b;
+            margin: 0 0 40px 0;
+            font-weight: 400;
+            letter-spacing: 0.5px;
+        }
+        .product-img { 
+            width: 100%; 
+            max-width: 480px; 
+            margin: 0 auto 50px auto; 
+            display: block;
+            transition: transform 0.5s ease;
+        }
+        .product-img:hover { transform: scale(1.01); }
+        
+        /* Premium Typography Luxury Buttons */
+        .btn-container { display: flex; flex-direction: column; gap: 16px; align-items: center; padding: 0 20px; }
+        .btn-beli { 
+            width: 100%; 
+            max-width: 320px; 
+            background: #111111; 
+            color: #ffffff; 
+            padding: 20px 0; 
+            border-radius: 40px; 
+            text-decoration: none; 
+            font-weight: 600; 
+            font-size: 1.05rem; 
+            letter-spacing: 0.5px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            transition: background 0.3s ease, transform 0.2s ease;
+        }
+        .btn-beli:hover { background: #222222; transform: translateY(-1px); }
+        
+        .btn-bantuan { 
+            width: 100%; 
+            max-width: 320px; 
+            background: transparent; 
+            color: #111111; 
+            padding: 18px 0; 
+            border-radius: 40px; 
+            text-decoration: none; 
+            font-weight: 500; 
+            font-size: 1rem; 
+            border: 1px solid #d2d2d7; 
+            transition: background 0.3s ease, border-color 0.3s ease;
+        }
+        .btn-bantuan:hover { background: #f5f5f7; border-color: #86868b; }
+        
+        /* Corporate Fine Print Footer */
+        .company-identity { padding: 80px 20px 40px 20px; border-top: 1px solid #f5f5f7; margin-top: 40px; }
+        .company-identity h4 { margin: 0 0 8px 0; font-size: 0.95rem; font-weight: 600; letter-spacing: 1px; color: #111111; }
+        .company-identity p { font-size: 0.85rem; color: #86868b; margin: 0; line-height: 1.6; }
+        
+        footer { padding: 30px 20px; color: #bebebe; font-size: 0.75rem; font-weight: 400; }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <div id="sidebar" class="sidebar">
+            <div class="sidebar-menu">
+                <a href="#produk" onclick="toggleMenu()">Produk</a>
+                <a href="#faq" onclick="toggleMenu()">FAQ</a>
+                <a href="#dukungan" onclick="toggleMenu()">Dukungan</a>
+                <a href="#buat-akun" class="account-btn" onclick="toggleMenu()">Buat Akun</a>
+            </div>
+        </div>
+        <div class="overlay" id="overlay" onclick="toggleMenu()"></div>
+        
+        <div class="menu-btn" onclick="toggleMenu()">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+        
+        <img src="https://i.ibb.co.com/x8MrtzXr/8588.png" alt="Logo OUSEVOID" class="logo">
+    </div>
+
+    <section class="hero">
+        <h1 class="product-name">VoidPods Pro</h1>
+        <p class="product-tagline">Sound. Pure and Void.</p>
+        
+        <img src="https://i.ibb.co.com/gMs8J5pn/8504.png" alt="VoidPods Pro Showcase" class="product-img">
+        
+        <div class="btn-container">
+            <a href="form.html" class="btn-beli">BELI SEKARANG</a>
+            <a href="https://wa.me/6285715000443" class="btn-bantuan">Butuh Bantuan?</a>
+        </div>
+    </section>
+
+    <div class="company-identity">
+        <h4>PT OUSEVOID LINTAS BATAS</h4>
+        <p>
+            Jakarta 10140 — Indonesia<br>
+            Official Audio Technology Partner
+        </p>
+    </div>
+
+    <footer>
+        &copy; 2026 OUSEVOID. All rights reserved.
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('overlay');
+            sidebar.classList.toggle('active');
+            overlay.classList.toggle('active');
+        }
+    </script>
+
+</body>
+</html>
